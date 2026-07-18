@@ -1,0 +1,31 @@
+{
+  "name": "class-wallpaper-agent",
+  "version": "1.0.0",
+  "description": "Class Wallpaper PC 守护进程 - 自动拉取并更换班级电脑壁纸",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "install-service": "node install.js install",
+    "uninstall-service": "node install.js uninstall",
+    "lint": "eslint src/",
+    "lint:fix": "eslint src/ --fix"
+  },
+  "dependencies": {
+    "axios": "^1.6.7",
+    "dotenv": "^16.4.5",
+    "node-cron": "^3.0.3",
+    "node-windows": "^1.0.0-beta.8",
+    "winston": "^3.12.0"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "nodemon": "^3.1.0",
+    "prettier": "^3.2.5"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "private": true,
+  "os": ["win32"]
+}

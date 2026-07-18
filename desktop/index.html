@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Class Wallpaper 桌面端</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- 顶部标题栏 -->
+    <div class="title-bar">
+      <div class="title-drag">
+        <span class="app-icon">🖼</span>
+        <span>Class Wallpaper</span>
+      </div>
+      <div class="title-actions">
+        <button class="title-btn" id="btnMinimize" title="最小化到托盘">─</button>
+        <button class="title-btn title-btn-close" id="btnClose" title="退出">✕</button>
+      </div>
+    </div>
+
+    <!-- 标签页 -->
+    <div class="tabs">
+      <button class="tab active" data-tab="status">状态</button>
+      <button class="tab" data-tab="settings">设置</button>
+      <button class="tab" data-tab="logs">日志</button>
+    </div>
+
+    <!-- 状态页 -->
+    <div class="tab-content active" id="tab-status">
+      <div class="status-grid">
+        <div class="status-card status-card--running" id="statusCard">
+          <div class="status-indicator" id="statusDot"></div>
+          <div class="status-text">
+            <div class="status-label">守护进程</div>
+            <div class="status-value" id="statusText">未启动</div>
+          </div>
+        </div>
+        <div class="status-card">
+          <div class="status-text">
+            <div class="status-label">服务器</div>
+            <div class="status-value" id="serverText">检测中...</div>
+          </div>
+        </div>
+        <div class="status-card">
+          <div class="status-text">
+            <div class="status-label">当前壁纸</div>
+            <div class="status-value" id="wallpaperText">-</div>
+          </div>
+        </div>
+        <div class="status-card">
+          <div class="status-text">
+            <div class="status-label">总切换次数</div>
+            <div class="status-value" id="switchCount">0</div>
+          </div>
+        </div>
+      </div>
+      <div class="action-bar">
+        <button class="btn btn-primary" id="btnStart">启动守护进程</button>
+        <button class="btn btn-secondary" id="btnSwitchNow">立即切换</button>
+      </div>
+    </div>
+
+    <!-- 设置页 -->
+    <div class="tab-content" id="tab-settings">
+      <div class="form-group">
+        <label>服务器地址</label>
+        <input type="text" id="inputApiUrl" placeholder="http://192.168.1.100:3000/api" />
+        <span class="form-hint">后端 API 地址，局域网 IP</span>
+      </div>
+      <div class="form-group">
+        <label>认证密钥</label>
+        <input type="password" id="inputSecret" placeholder="AGENT_SECRET" />
+        <span class="form-hint">与服务端 .env 中的 AGENT_SECRET 一致</span>
+      </div>
+      <div class="form-group">
+        <label>设备名称</label>
+        <input type="text" id="inputDeviceName" placeholder="教室电脑-1" />
+        <span class="form-hint">用于区分不同电脑，可随意填写</span>
+      </div>
+      <div class="form-group">
+        <label>轮询间隔</label>
+        <input type="number" id="inputInterval" min="10" max="3600" value="60" />
+        <span class="form-hint">每次检查壁纸更新的间隔（秒）</span>
+      </div>
+      <div class="form-group">
+        <label>开机自启</label>
+        <label class="switch">
+          <input type="checkbox" id="inputAutoStart" />
+          <span class="switch-slider"></span>
+        </label>
+        <span class="form-hint">开机后自动在后台运行</span>
+      </div>
+      <button class="btn btn-primary" id="btnSaveSettings">保存设置</button>
+    </div>
+
+    <!-- 日志页 -->
+    <div class="tab-content" id="tab-logs">
+      <div class="log-toolbar">
+        <button class="btn btn-sm" id="btnClearLogs">清空</button>
+      </div>
+      <div class="log-container" id="logContainer">
+        <div class="log-empty">暂无日志</div>
+      </div>
+    </div>
+
+    <!-- 底部状态栏 -->
+    <div class="status-bar">
+      <span id="statusBarText">就绪</span>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

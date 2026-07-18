@@ -97,8 +97,8 @@ SCF 函数在首次冷启动时，会自动执行数据库迁移（后续版本�
 在 [访问管理](https://console.cloud.tencent.com/cam/capi) 获取：
 
 ```
-SecretId:    AKIDxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-SecretKey:   xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+SecretId:    【你的SecretId】
+SecretKey:   【你的SecretKey】
 ```
 
 ### 3.3 配置 CORS（可选，前端直接访问时）
